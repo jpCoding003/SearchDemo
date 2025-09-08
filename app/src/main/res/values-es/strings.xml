@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">LaNota</string>
+    <string name="language_change">Cambiar idioma</string>
+    <string name="change_language">Cambiar idioma</string>
+    <string name="text_content">El idioma ha sido cambiado aquí</string>
+    <string name="folder">Carpeta</string>
+    <string name="no_search_result_found">¡No se encontraron resultados de búsqueda!</string>
+    <string name="no_notes_found">No se encontraron notas</string>
+    <string name="gujarati">Gujarati</string>
+    <string name="english">Inglés</string>
+    <string name="hindi">Hindi</string>
+    <string name="spanish">Español</string>
+    <string name="korean">Coreano</string>
+    <string name="change">Cambiar</string>
+</resources>

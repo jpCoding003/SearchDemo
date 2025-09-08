@@ -1,5 +1,7 @@
 package com.tops.thenote
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.inputmethod.InputMethodManager
 import android.widget.SearchView
@@ -12,13 +14,16 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.tops.thenote.databinding.ActivityMainBinding
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
 
 
         private lateinit var binding: ActivityMainBinding
         private lateinit var adapter: NotesAdapter
         private var notesList = mutableListOf<String>() // dummy notes
         private var isSearchOpen = false
+
+    // 🔹 This ensures locale is applied before anything else
+
 
         override fun onCreate(savedInstanceState: Bundle?) {
             super.onCreate(savedInstanceState)
@@ -29,12 +34,15 @@ class MainActivity : AppCompatActivity() {
 //            notesList = mutableListOf("Android", "Kotlin", "Room DB", "ViewModel", "RecyclerView")
 
             // Setup RecyclerView
-            adapter = NotesAdapter(notesList)
-            binding.rvrecyclerview.layoutManager = LinearLayoutManager(this)
-            binding.rvrecyclerview.adapter = adapter
+
 
             // Initial check
             checkEmptyList()
+
+            binding.btnChange.setOnClickListener {
+                startActivity(Intent(this, LanguageActivity::class.java))
+                finish()
+            }
 
             // Search Logic
             binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
@@ -44,18 +52,17 @@ class MainActivity : AppCompatActivity() {
                     val filtered = notesList.filter {
                         it.contains(newText.toString(), ignoreCase = true)
                     }
-                    adapter.updateList(filtered)
+
 
                     if (newText.isNullOrEmpty()) {
                         // Reset view
                         checkEmptyList()
                         binding.tvNoSearch.visibility = android.view.View.GONE
                     } else if (filtered.isEmpty()) {
-                        binding.rvrecyclerview.visibility = android.view.View.GONE
+
                         binding.tvNoNotes.visibility = android.view.View.GONE
                         binding.tvNoSearch.visibility = android.view.View.VISIBLE
                     } else {
-                        binding.rvrecyclerview.visibility = android.view.View.VISIBLE
                         binding.tvNoNotes.visibility = android.view.View.GONE
                         binding.tvNoSearch.visibility = android.view.View.GONE
                     }
@@ -93,10 +100,8 @@ class MainActivity : AppCompatActivity() {
 
         private fun checkEmptyList() {
             if (notesList.isEmpty()) {
-                binding.rvrecyclerview.visibility = android.view.View.GONE
                 binding.tvNoNotes.visibility = android.view.View.VISIBLE
             } else {
-                binding.rvrecyclerview.visibility = android.view.View.VISIBLE
                 binding.tvNoNotes.visibility = android.view.View.GONE
             }
         }

@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">TheNote</string>
+    <string name="language_change">Language Change</string>
+    <string name="change_language">Change Language</string>
+    <string name="text_content">The Language has being changes here</string>
+    <string name="folder">Folder</string>
+    <string name="no_search_result_found">No Search Result Found!!</string>
+    <string name="no_notes_found">No Notes found</string>
+    <string name="gujarati">Gujarati</string>
+    <string name="english">English</string>
+    <string name="hindi">Hindi</string>
+    <string name="spanish">Spanish</string>
+    <string name="korean">Korean</string>
+    <string name="change">Change</string>
 </resources>

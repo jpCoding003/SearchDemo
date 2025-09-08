@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">ધનોટ</string>
+    <string name="language_change">ભાષા બદલો</string>
+    <string name="change_language">ભાષા બદલો</string>
+    <string name="text_content">અહીં ભાષા બદલાઈ ગઈ છે</string>
+    <string name="folder">ફોલ્ડર</string>
+    <string name="no_search_result_found">કોઈ શોધ પરિણામ મળ્યું નથી!!</string>
+    <string name="no_notes_found">કોઈ નોંધો મળી નથી</string>
+    <string name="gujarati">ગુજરાતી</string>
+    <string name="english">અંગ્રેજી</string>
+    <string name="hindi">હિન્દી</string>
+    <string name="spanish">સ્પેનિશ</string>
+    <string name="korean">કોરિયન</string>
+    <string name="change">બદલો</string>
+</resources>
